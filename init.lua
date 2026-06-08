@@ -231,3 +231,12 @@ if vim.fn.getenv("TMUX") ~= vim.NIL then
 end
 
 vim.api.nvim_set_keymap("t", "<Esc>", [[<C-\><C-n>]], { noremap = true, silent = true })
+
+local function install_all_parsers()
+  local repos = require("tree-sitter-manager.repos")
+  for lang, _ in pairs(repos) do
+    require("tree-sitter-manager")._install_single(lang)
+  end
+end
+
+vim.api.nvim_create_user_command("TSInstallAll", install_all_parsers, {})
