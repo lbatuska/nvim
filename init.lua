@@ -142,6 +142,7 @@ local non_lsp_tools = {
   "cpplint",
   "docker-language-server",
   "python-lsp-server",
+  "black",
 }
 
 for _, tool in ipairs(non_lsp_tools) do

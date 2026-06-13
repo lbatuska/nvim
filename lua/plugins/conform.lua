@@ -50,6 +50,7 @@ return {
         h = { "clang_format" },
         go = { "goimports", "gofumpt" },
         cmake = { "cmake_format" },
+        python = { "black" },
       },
       formatters = {
         injected = { options = { ignore_errors = true } },
