@@ -103,7 +103,7 @@ end
 local mason_lspconfig = require("mason-lspconfig")
 
 mason_lspconfig.setup({
-  ensure_installed = { "zls", "omnisharp", "asm_lsp", "gopls", "ruff" },
+  ensure_installed = { "zls", "omnisharp", "asm_lsp", "gopls" },
   automatic_installation = true,
 })
 
@@ -141,6 +141,7 @@ local non_lsp_tools = {
   "postgres-language-server",
   "cpplint",
   "docker-language-server",
+  "python-lsp-server",
 }
 
 for _, tool in ipairs(non_lsp_tools) do
