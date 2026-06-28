@@ -242,3 +242,31 @@ local function install_all_parsers()
 end
 
 vim.api.nvim_create_user_command("TSInstallAll", install_all_parsers, {})
+
+vim.filetype.add({
+  filename = {
+    ["docker-compose.yml"] = "yaml.docker-compose",
+    ["docker-compose.yaml"] = "yaml.docker-compose",
+    ["compose.yml"] = "yaml.docker-compose",
+    ["compose.yaml"] = "yaml.docker-compose",
+  },
+})
+
+vim.filetype.add({
+  pattern = {
+    [".*/constant/inputParameters"] = "foam",
+  },
+})
+
+require("tree-sitter-manager").setup({
+  languages = {
+    foam = {
+      install_info = {
+        url = "https://github.com/FoamScience/tree-sitter-foam",
+        revision = "472c24f11a547820327fb1be565bcfff98ea96a4",
+        queries = "queries",
+        use_repo_queries = true,
+      },
+    },
+  },
+})
