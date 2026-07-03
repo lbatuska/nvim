@@ -68,7 +68,7 @@ return {
               return { "--style=file" }
             end
 
-            -- otherwise use your personal config
+            -- otherwise use custom config
             return {
               "--style=file:" .. vim.fn.expand("$HOME/.config/nvim/.clang-format"),
             }
