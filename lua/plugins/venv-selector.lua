@@ -1,13 +1,16 @@
 return {
   "linux-cultist/venv-selector.nvim",
-  cmd = "VenvSelect",
+  dependencies = {
+    { "nvim-telescope/telescope.nvim", version = "*", dependencies = { "nvim-lua/plenary.nvim" } },
+  },
+  ft = "python",
+  keys = { { ",v", "<cmd>VenvSelect<cr>" } },
   opts = {
-    options = {
-      notify_user_on_venv_activation = true,
-      override_notify = false,
+    options = {},
+    search = {
+      cwd = {
+        command = "$FD '/bin/python$' '$HOME' --full-path --color never -I -a -L -E /proc -E .git/ -E .wine/ -E .steam/ -E Steam/ -E site-packages/",
+      },
     },
   },
-  --  Call config for Python files and load the cached venv automatically
-  ft = "python",
-  keys = { { "<leader>cv", "<cmd>:VenvSelect<cr>", desc = "Select VirtualEnv", ft = "python" } },
 }
