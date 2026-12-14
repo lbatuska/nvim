@@ -23,7 +23,8 @@ if vim.fn.has("win64") == 1 or vim.fn.has("win32") == 1 or vim.fn.has("win16") =
   require("nvim-treesitter.install").prefer_git = false
 end
 
-vim.opt.colorcolumn = { 80, 100 }
+-- vim.opt.colorcolumn = { 80, 100 }
+vim.opt.colorcolumn = "80,100"
 
 -- local cmake_ls_cmd = (function()
 --   local mason_cmd = vim.fn.stdpath("data") .. "/mason/bin/cmake-language-server"
@@ -67,6 +68,7 @@ end
 
 local non_lsp_tools = {
   "clang-format", -- 19.1.7  clangd -- 19.1.2
+  "clang-tidy",
   "cmakelang",
   "cmakelint",
   "codelldb",

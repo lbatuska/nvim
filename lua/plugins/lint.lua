@@ -5,8 +5,8 @@ return {
     local lint = require("lint")
 
     lint.linters_by_ft = {
-      cpp = { "cpplint" },
-      c = { "cpplint" },
+      cpp = { "cpplint", "clangtidy" },
+      c = { "cpplint", "clangtidy" },
       sql = { "sqlfluff" },
     }
 
@@ -36,6 +36,22 @@ return {
       ignore_exitcode = true,
       parser = require("lint.parser").from_errorformat("%f:%l:  %m", {}),
     }
+
+    lint.linters.clangtidy = function()
+      local linter = vim.deepcopy(require("lint.linters.clangtidy"))
+
+      linter.cmd = vim.fn.exepath("clang-tidy")
+
+      local filename = vim.api.nvim_buf_get_name(0)
+      local root = vim.fs.root(filename, { ".clang-tidy", ".git" })
+
+      -- If project has a .clang-tidy, use normal lookup.
+      if not (root and vim.uv.fs_stat(root .. "/.clang-tidy")) then
+        table.insert(linter.args, "--config-file=" .. vim.fn.stdpath("config") .. "/.clang-tidy")
+      end
+
+      return linter
+    end
 
     -- Auto-run linters on save
     vim.api.nvim_create_autocmd({ "BufWritePost" }, {

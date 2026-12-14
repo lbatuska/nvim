@@ -20,7 +20,6 @@ return {
           "--completion-style=detailed",
           "--function-arg-placeholders",
           "--fallback-style=google",
-          "--clang-tidy-checks=modernize-*,-modernize-use-trailing-return-type",
         },
       })
     end,
