@@ -1,3 +1,25 @@
+local function find_compile_db(filename, marker)
+  local root = vim.fs.root(filename, marker)
+
+  while root do
+    if vim.uv.fs_stat(root .. "/compile_commands.json") then
+      return root
+    end
+
+    if vim.uv.fs_stat(root .. "/build/compile_commands.json") then
+      return root .. "/build"
+    end
+
+    local parent = vim.fs.dirname(root)
+
+    if not parent or parent == root then
+      break
+    end
+
+    root = vim.fs.root(parent, marker)
+  end
+end
+
 return {
   "mfussenegger/nvim-lint",
   event = { "BufReadPre", "BufNewFile" },
@@ -43,23 +65,19 @@ return {
       linter.cmd = vim.fn.exepath("clang-tidy")
 
       local filename = vim.api.nvim_buf_get_name(0)
-
       local config_root = vim.fs.root(filename, ".clang-tidy")
-
-      local root = vim.fs.root(filename, ".git") or vim.fs.root(filename, "CMakeLists.txt") or config_root
-
       -- Use global configuration if no local .clang-tidy exists.
       if not config_root then
         table.insert(linter.args, "--config-file=" .. vim.fn.stdpath("config") .. "/.clang-tidy")
       end
 
       -- Detect the compilation database.
-      if root then
-        if vim.uv.fs_stat(root .. "/compile_commands.json") then
-          table.insert(linter.args, "-p=" .. root)
-        elseif vim.uv.fs_stat(root .. "/build/compile_commands.json") then
-          table.insert(linter.args, "-p=" .. root .. "/build")
-        end
+      local compile_db = find_compile_db(filename, ".git")
+        or find_compile_db(filename, "CMakeLists.txt")
+        or find_compile_db(filename, ".clang-tidy")
+
+      if compile_db then
+        table.insert(linter.args, "-p=" .. compile_db)
       end
 
       return linter
