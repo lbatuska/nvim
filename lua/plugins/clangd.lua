@@ -14,7 +14,6 @@ return {
         cmd = {
           clangd_cmd,
           "--background-index",
-          "--clang-tidy",
           "--enable-config",
           "--header-insertion=iwyu",
           "--completion-style=detailed",

@@ -43,11 +43,23 @@ return {
       linter.cmd = vim.fn.exepath("clang-tidy")
 
       local filename = vim.api.nvim_buf_get_name(0)
-      local root = vim.fs.root(filename, { ".clang-tidy", ".git" })
 
-      -- If project has a .clang-tidy, use normal lookup.
-      if not (root and vim.uv.fs_stat(root .. "/.clang-tidy")) then
+      local config_root = vim.fs.root(filename, ".clang-tidy")
+
+      local root = vim.fs.root(filename, ".git") or vim.fs.root(filename, "CMakeLists.txt") or config_root
+
+      -- Use global configuration if no local .clang-tidy exists.
+      if not config_root then
         table.insert(linter.args, "--config-file=" .. vim.fn.stdpath("config") .. "/.clang-tidy")
+      end
+
+      -- Detect the compilation database.
+      if root then
+        if vim.uv.fs_stat(root .. "/compile_commands.json") then
+          table.insert(linter.args, "-p=" .. root)
+        elseif vim.uv.fs_stat(root .. "/build/compile_commands.json") then
+          table.insert(linter.args, "-p=" .. root .. "/build")
+        end
       end
 
       return linter
